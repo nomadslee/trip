@@ -118,6 +118,15 @@ th{color:var(--sub);font-weight:600;font-size:12.5px}
 .phrase .ko{font-size:13.5px;color:var(--sub);margin-top:2px}
 .phrase .en{font-size:14px;font-style:italic;margin-top:2px}
 .phrase .rd{font-size:13.5px;color:var(--accent-ink)}
+.dl{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;margin:0 0 6px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--surface)}
+.dl.a{background:var(--accent-soft)}
+.dl .who{flex:0 0 auto;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--line);margin-top:2px}
+.dl.a .who{background:var(--accent);color:var(--on-accent)}
+.dl .en2{font-size:16px;font-weight:600;line-height:1.35}
+.dl .ko{font-size:13px;color:var(--sub);margin-top:1px}
+table.rf td,table.rf th{font-size:12.5px}
+table.rf td:first-child{min-width:7.5em}
+table.rf .op{color:var(--accent-ink)}
 details.cat > .phrase{background:var(--surface-2);margin-top:8px}
 .check label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;cursor:pointer}
 .check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 auto}
@@ -2092,23 +2101,50 @@ Thank you very much.
       <ol>
         <li><b>여권 원본</b> + “<b>Tax-free, please</b> / <b>免税でお願いします</b>” → 여권 스캔</li>
         <li><b>신용카드로 결제</b> · 엔화(JPY)로 결제 (원화 결제 X)</li>
-        <li>계산 때 <b>환급 방법 = 카드</b>라고 말하기 · 받은 <b>QR 전단/영수증</b>의 환급 사이트에서 <b>카드 등록</b> (돈키호테 등) → <b>출국 전에</b> 끝내기</li>
+        <li>계산 때 <b>환급 방법 = 카드</b>라고 말하기 · <b>매장마다 환급 회사가 달라 등록도 따로</b> (<a href="#taxfree-stores">매장별 표 ↓</a>) · 받은 <b>QR 전단/영수증</b>의 환급 사이트에서 <b>카드 등록</b> (돈키호테 등) → <b>출국 전에</b> 끝내기</li>
         <li>결제 전에 “<b>환급 수수료 있나요?</b>” 확인 (아래 문장)</li>
         <li><b>영수증·QR 전단은 여권별로</b> 봉투에</li>
       </ol>
       <p class="jp">현금 결제분도 카드 환급이 되는지는 매장마다 달라요(미확인) → <b>되도록 카드로 결제</b>. 카드 명의 = 여권 이름.</p>
     </div>
 
-    <div class="card">
-      <h4>매장별 환급 (확인된 것)</h4>
-      <table>
-        <tr><th>매장</th><th>환급</th></tr>
-        <tr><td><b>돈키호테</b></td><td>QR 사이트에서 등록 · <b>카드 환급 무료</b> · 공항 현금만 수수료</td></tr>
-        <tr><td><b>빅카메라</b></td><td>환급 신청 무료 (이번 동선엔 매장 없음)</td></tr>
-        <tr><td><b>요도바시 우메다</b></td><td>매장 안 <b>Global Blue 카운터</b>에서 출국 전 현금 환급 가능 (보증용 카드 등록 · 수수료 미확인) · 공항 세관 확인은 그대로 필요</td></tr>
-        <tr><td>마츠키요 · 다이마루 · 한큐(바오바오)</td><td>방법·수수료 <b>미확인</b> → 계산 전에 물어보기</td></tr>
+    <div class="card" id="taxfree-stores">
+      <h4>매장별 환급 회사 · 카드 등록 · 수수료</h4>
+      <p class="jp">2026.11 새 제도부터 <b>매장마다 환급 회사가 달라서 등록도 매장(영수증)마다 따로</b>. 2026-12-10 검색 기준 · 가이드·기사 정보가 섞여 있어 <b>계산할 때 받는 안내지가 최우선</b>.</p>
+      <table class="rf">
+        <tr><th>매장 · 환급 회사</th><th>카드 등록</th><th>수수료</th></tr>
+        <tr><td><b>포켓몬센터 오사카</b><br><span class="jp">17일 · <b class="op">❓ 미확인</b></span></td><td>계산 때 안내지 QR 확인</td><td>❓</td></tr>
+        <tr><td><b>요도바시 우메다</b><br><span class="jp">17일 · <b class="op"><b>Global Blue</b></b></span></td><td>매장 안 Global Blue 카운터·키오스크 · <b>매장에서 현금 선환급</b>도 가능(보증용 카드 등록 → 공항 세관 확인 안 하면 그 카드로 청구)</td><td>❓ 미확인</td></tr>
+        <tr><td><b>한큐 우메다 본점</b><br><span class="jp">17일 바오바오 · <b class="op">백화점 자체</b></span></td><td><b>1층 면세 카운터</b>에서 환급 방법 선택 · 카드 명의 = 여권 이름 · 법인카드 X</td><td>세전가 <b>1.55%</b><br><span class="jp">기존 안내 기준</span></td></tr>
+        <tr><td><b>ABC마트</b><br><span class="jp">17일 · <b class="op">J-TaxRefund</b></span></td><td>영수증·안내지 QR → 사이트 등록</td><td><b>0%</b><br><span class="jp">가이드 기준</span></td></tr>
+        <tr><td><b>유니클로</b> (GU도 같을 가능성)<br><span class="jp">17·19일 · <b class="op">J-TaxRefund</b></span></td><td>QR → <b>180일 안</b> 등록 · 여권 또는 VJW 면세 QR</td><td>환급액의 <b>약 10%</b></td></tr>
+        <tr><td><b>다이마루 고베</b><br><span class="jp">(선택) · <b class="op">미공개</b></span></td><td>면세 카운터 안내</td><td>세전가 <b>최대 2.3%</b></td></tr>
+        <tr><td><b>로프트</b><br><span class="jp">고베·우메다 · <b class="op">미공개</b></span></td><td>계산대 안내</td><td>면세품 <b>1.1%</b> (로프트 공식)</td></tr>
+        <tr><td><b>마츠모토키요시</b><br><span class="jp">19일 · <b class="op">J-TaxRefund</b></span></td><td>매장 <b>J-TaxRefund 안내판 QR</b> → 180일 안</td><td>환급액의 3.3% (세전가 약 0.33%)<br><span class="jp">자료마다 0~3.3%</span></td></tr>
+        <tr><td><b>선드럭</b><br><span class="jp">19일 · <b class="op">J-TaxRefund</b></span></td><td>QR → 사이트</td><td><b>0%</b><br><span class="jp">가이드 기준</span></td></tr>
+        <tr><td><b>코쿠민</b><br><span class="jp">19일 · <b class="op">JPrefund (Smart Detax)</b></span></td><td>QR → 사이트</td><td>세전가 <b>1.25%</b></td></tr>
+        <tr><td><b>다이코쿠드럭</b><br><span class="jp">19일 · <b class="op">❓ 미확인</b></span></td><td>안내지 확인</td><td>❓</td></tr>
+        <tr><td><b>돈키호테</b><br><span class="jp">19일 · <b class="op">J-TaxRefund</b></span></td><td>계산 때 받는 <b>QR 안내지</b> → 등록</td><td><b>무료</b> (공항 현금 수령만 수수료)</td></tr>
       </table>
-      <p class="jp">카드 환급 입금은 보통 <b>1~2주</b>(가이드 기준, 공식 수치 없음) · 한국 도착 후 카드사 내역 확인.</p>
+      <p class="jp">💡 드럭스토어는 수수료가 0~1.25%라 차이 작음 → <b>가격·쿠폰</b>으로 고르기. 유니클로 10%도 1만 엔 사면 약 90엔.</p>
+    </div>
+
+    <div class="card">
+      <h4>카드 등록 — 매장마다 이렇게</h4>
+      <ol>
+        <li>계산 때 <b>여권</b>(또는 Visit Japan Web 면세 QR) + “<b>Tax-free, please</b>”</li>
+        <li>받은 <b>영수증·안내지의 QR</b> → <b>그 매장 환급 회사</b> 사이트 (J-TaxRefund · Global Blue · JPrefund 등)</li>
+        <li><b>여권 정보 + 카드</b> 등록 · 카드 명의 = 여권 이름 · <b>3D 시큐어(카드 앱 본인인증)</b> 되는 카드 · 카드 정보는 <b>매장 QR로 연 사이트에서만</b></li>
+        <li>기한은 보통 180일이지만 <b>그날 밤 숙소에서 바로</b> → 영수증은 여권별 봉투</li>
+        <li>20일 고베공항 <b>세관 단말기</b>에서 여권 스캔 → 등록한 카드로 입금</li>
+      </ol>
+      <table>
+        <tr><th>환급 회사</th><th>입금까지</th><th>메모</th></tr>
+        <tr><td>J-TaxRefund</td><td>몇 주~약 2개월</td><td>3D 시큐어 필요 · Visa 2,000엔 미만 환급은 건당 $0.70 추가</td></tr>
+        <tr><td>Global Blue</td><td>3~5일</td><td>요도바시 매장 현금 선환급 가능</td></tr>
+        <tr><td>GTF-Planet</td><td>2~14일</td><td>—</td></tr>
+      </table>
+      <p class="jp">현금으로 받으면 공항에서 약 10% 수수료 · 카드가 유리. 국내 카드사 해외 결제·본인인증 앱 미리 확인.</p>
     </div>
 
     <div class="card">
@@ -2322,7 +2358,112 @@ Thank you very much.
 
 <!-- ================= 회화 ================= -->
 <section class="pane" id="ph">
-  <h2>보여주는 회화 카드</h2>
+  <h2 id="en-talk">🇺🇸 영어 회화 — 일정별 주고받기</h2>
+  <p class="jp"><b>직원</b> = 들을 말 · <b>우리</b> = 할 말. 일본 직원은 짧은 영어가 편해요 → 천천히, 단어 위주로. 안 통하면 위 일본어 카드 보여주기.</p>
+  <details class="cat"><summary>✈️ 16일 · 고베공항 입국 <small>입국심사 · 세관 · Visit Japan Web</small></summary>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">What&#x27;s the purpose of your visit?</div><div class="ko">방문 목적이 뭐예요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Sightseeing. We&#x27;re a family of four.</div><div class="ko">관광이에요. 가족 4명이에요.</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">How long are you staying?</div><div class="ko">얼마나 머물러요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Four nights. We leave on December 20th.</div><div class="ko">4박이요. 12월 20일에 떠나요.</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Where are you staying?</div><div class="ko">어디서 묵어요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">In Sannomiya, Kobe, and one night at a ryokan in Arima Onsen.</div><div class="ko">고베 산노미야요. 하루는 아리마 온천 료칸이에요.</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Do you have anything to declare?</div><div class="ko">신고할 물건 있어요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">No, nothing to declare. Here is our Visit Japan Web QR code.</div><div class="ko">없어요. Visit Japan Web QR이에요.</div></div></div>
+  </details>
+  <details class="cat"><summary>🚆 16일 · 포트라이너 · 산노미야 <small>표 · 방향 묻기</small></summary>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Does this train go to Sannomiya?</div><div class="ko">이 열차 산노미야 가요?</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Yes, it&#x27;s the last stop.</div><div class="ko">네, 종점이에요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Can I use ICOCA on this line?</div><div class="ko">이 노선 ICOCA 돼요?</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Yes, just tap it at the gate.</div><div class="ko">네, 개찰구에 찍으세요.</div></div></div>
+  </details>
+  <details class="cat"><summary>🏨 16일 · 렘 플러스 체크인 <small>방 2개 · 짐</small></summary>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">May I see your passports, please?</div><div class="ko">여권 보여 주시겠어요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Here you are. The reservation is under Lee, two double rooms for two nights.</div><div class="ko">여기요. 이(LEE) 이름으로 더블룸 2개, 2박이에요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Could we have the two rooms close to each other?</div><div class="ko">방 두 개를 가까이 주실 수 있어요?</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Check-out is at noon. We can&#x27;t keep luggage after check-out.</div><div class="ko">체크아웃은 12시고, 이후엔 짐 보관이 안 돼요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Okay. Where are the nearest large coin lockers?</div><div class="ko">알겠어요. 가까운 큰 코인로커는 어디예요?</div></div></div>
+  </details>
+  <details class="cat"><summary>🍽 식당 공통 (레드락 · 킨톤 · 야마토 등) <small>인원 · 대기 · 주문 · 계산</small></summary>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">How many people?</div><div class="ko">몇 분이세요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Four, please. Two adults and two kids.</div><div class="ko">4명이요. 어른 둘, 아이 둘이요.</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">There&#x27;s about a 20-minute wait. Please write your name here.</div><div class="ko">20분 정도 기다려요. 여기 이름 써 주세요.</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Please buy a meal ticket from the machine first.</div><div class="ko">먼저 식권 자판기에서 표를 사 주세요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Which button is this dish? Can I pay by card?</div><div class="ko">이 메뉴는 어느 버튼이에요? 카드 돼요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Is there a smaller portion for kids? Is it spicy?</div><div class="ko">아이용 작은 양 있어요? 매워요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Could we have small plates and some water, please?</div><div class="ko">앞접시랑 물 좀 주세요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Check, please. Can we pay separately? / Together, please.</div><div class="ko">계산해 주세요. 따로 / 같이요.</div></div></div>
+  </details>
+  <details class="cat"><summary>🎮 17일 · 포켓몬센터 · 요도바시 <small>줄 · 재고 · 면세</small></summary>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Please take a numbered ticket and come back at this time.</div><div class="ko">번호표 받고 이 시간에 다시 오세요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Is this item only sold here in Osaka?</div><div class="ko">이건 오사카 여기서만 팔아요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Do you have this in stock? (사진 보여주며)</div><div class="ko">이거 재고 있어요?</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Sorry, it&#x27;s sold out. / We have it on the 5th floor.</div><div class="ko">죄송해요, 품절이에요. / 5층에 있어요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Is there a purchase limit per person?</div><div class="ko">1인 구매 제한 있어요?</div></div></div>
+  </details>
+  <details class="cat"><summary>🍣 17일 · 쿠라즈시 (예약) <small>예약 확인 · 태블릿</small></summary>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">We have a reservation at 12:30 for four, under Lee.</div><div class="ko">12시 30분 4명, 이(LEE) 이름으로 예약했어요.</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Please check in at the machine with your reservation number.</div><div class="ko">예약번호로 기계에서 접수해 주세요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Can we change the tablet to Korean? How do we call staff?</div><div class="ko">태블릿 한국어로 바꿀 수 있어요? 직원은 어떻게 불러요?</div></div></div>
+  </details>
+  <details class="cat"><summary>👜 17일 · 한큐 백화점 바오바오 <small>매장 위치 · 색·사이즈 · 쿠폰</small></summary>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Where is the BAO BAO ISSEY MIYAKE shop?</div><div class="ko">바오바오 매장 어디예요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Do you have this bag in this color and size? (사진)</div><div class="ko">이 가방 이 색·사이즈 있어요?</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">We only have it in black right now. / There&#x27;s a limit of one per customer.</div><div class="ko">지금은 검정만 있어요. / 1인 1개 제한이에요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Can I use the 5% guest coupon for this?</div><div class="ko">5% 게스트 쿠폰 쓸 수 있어요?</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Sorry, this brand is excluded.</div><div class="ko">죄송해요, 이 브랜드는 제외예요.</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">For tax-free, please go to the counter on the first floor.</div><div class="ko">면세는 1층 카운터로 가세요.</div></div></div>
+  </details>
+  <details class="cat"><summary>👟 17일 · ABC마트 · 유니클로 <small>사이즈 · 시착</small></summary>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">What size are you looking for?</div><div class="ko">몇 사이즈 찾으세요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">26 centimeters. Could I try a half size up as well?</div><div class="ko">26cm요. 반 사이즈 큰 것도 신어 볼 수 있어요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Do you have a wide version? / other colors?</div><div class="ko">발볼 넓은 거 있어요? / 다른 색 있어요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">May I try this on? Where is the fitting room?</div><div class="ko">입어 봐도 돼요? 탈의실 어디예요?</div></div></div>
+  </details>
+  <details class="cat"><summary>🎡 17일 · 하버랜드 대관람차 <small>표 사기</small></summary>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Four tickets, please. Three adults and one child.</div><div class="ko">4장이요. 어른 3, 어린이 1이요.</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Would you like a see-through gondola? It&#x27;s a longer wait.</div><div class="ko">투명 곤돌라 원하세요? 더 기다려요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">A regular one is fine.</div><div class="ko">일반 곤돌라 괜찮아요.</div></div></div>
+  </details>
+  <details class="cat"><summary>🧳 18일 · 체크아웃 · 코인로커 · 버스 <small>짐 · 아리마 버스</small></summary>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">We&#x27;d like to check out. Here are the keys.</div><div class="ko">체크아웃할게요. 키 여기요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Where can we find large coin lockers for suitcases?</div><div class="ko">캐리어 들어가는 큰 코인로커 어디 있어요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Does this bus go to Arima Onsen? Can I pay with ICOCA?</div><div class="ko">이 버스 아리마 온천 가요? ICOCA 돼요?</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Yes. Please tap when you get off.</div><div class="ko">네, 내릴 때 찍으세요.</div></div></div>
+  </details>
+  <details class="cat"><summary>♨️ 18일 · 월광원 료칸 <small>체크인 · 저녁 · 전세탕 · 송영</small></summary>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Hi, we&#x27;re staying tonight under Lee. Could you pick us up at the bus stop?</div><div class="ko">오늘 이(LEE) 이름으로 묵어요. 버스정류장으로 데리러 와 주실 수 있어요?</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">What time would you like dinner? 6:00 or 7:30?</div><div class="ko">저녁 몇 시로 할까요? 6시, 7시 30분?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">6 o&#x27;clock, please.</div><div class="ko">6시로 할게요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">We&#x27;d like to book the private family bath. What times are available?</div><div class="ko">가족 전세탕 예약하고 싶어요. 몇 시가 비어요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Could we get a smaller yukata for my son?</div><div class="ko">아들 유카타 작은 사이즈 있어요?</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Breakfast is from 7 to 9, and check-out is at 10.</div><div class="ko">조식은 7~9시, 체크아웃은 10시예요.</div></div></div>
+  </details>
+  <details class="cat"><summary>🐬 19일 · 스마 씨월드 <small>티켓 · 공연</small></summary>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">We bought tickets online. Here&#x27;s the QR code.</div><div class="ko">온라인으로 샀어요. QR 여기요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">What time is the orca show? Where should we sit to avoid getting wet?</div><div class="ko">범고래 쇼 몇 시예요? 안 젖으려면 어디 앉아요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Is there a locker for our bags?</div><div class="ko">가방 넣을 로커 있어요?</div></div></div>
+  </details>
+  <details class="cat"><summary>💊 19일 · 드럭스토어 · 돈키호테 <small>상품 찾기 · 면세 · 환급 등록</small></summary>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Do you have this? (사진) / Which one is good for a cold?</div><div class="ko">이거 있어요? / 감기엔 어떤 게 좋아요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Tax-free, please. Here&#x27;s my passport.</div><div class="ko">면세로 해 주세요. 여권이요.</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Please scan this QR code and register your card for the refund.</div><div class="ko">이 QR로 환급받을 카드를 등록해 주세요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Which refund company do you use? Is there a fee?</div><div class="ko">어느 환급 회사예요? 수수료 있어요?</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Should I register now, or can I do it later tonight?</div><div class="ko">지금 등록해야 해요, 아니면 오늘 밤에 해도 돼요?</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Please don&#x27;t open or use these items before you leave Japan.</div><div class="ko">출국 전엔 뜯거나 쓰지 마세요.</div></div></div>
+  </details>
+  <details class="cat"><summary>🏨 19일 · 베이스레이어 체크인 <small>체크인 · 아침 택시</small></summary>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Check-in, please. The booking is under Lee.</div><div class="ko">체크인할게요. 이(LEE) 이름이에요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Could you book a taxi for 7:45 tomorrow morning? A large car, please. We have four suitcases.</div><div class="ko">내일 아침 7시 45분 택시 예약돼요? 큰 차로요. 캐리어 4개예요.</div></div></div>
+  </details>
+  <details class="cat"><summary>🛫 20일 · 택시 · 고베공항 출국 <small>공항 · 세관 단말기</small></summary>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Kobe Airport, Terminal 2, international flights, please.</div><div class="ko">고베공항 제2터미널, 국제선이요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Where is the customs kiosk for tax refunds?</div><div class="ko">면세 환급 세관 단말기 어디예요?</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">Please scan each passport, one by one.</div><div class="ko">여권을 한 명씩 스캔하세요.</div></div></div>
+    <div class="dl q"><span class="who">직원</span><div><div class="en2">The screen is red. Please bring your items to the customs counter.</div><div class="ko">빨간 화면이에요. 물건 들고 세관 카운터로 오세요.</div></div></div>
+    <div class="dl a"><span class="who">우리</span><div><div class="en2">Can we sit together? We&#x27;re a family of four.</div><div class="ko">같이 앉을 수 있어요? 가족 4명이에요.</div></div></div>
+  </details>
+
+  <h2>보여주는 회화 카드 (일본어)</h2>
   <p class="jp">일본어 보여주기 · 한글 발음 읽기 · 막히면 <b>영어</b> · 긴 대화 <b>파파고/구글 대화 모드</b> · 메뉴판 <b>카메라 번역</b></p>
 
   <details class="cat"><summary>👋 기본 <small>6</small></summary>
@@ -2503,6 +2644,7 @@ Thank you very much.
     <label><input type="checkbox"><span>접이식 장바구니 / 보조 캐리어</span></label>
     <label><input type="checkbox"><span>상비약 (감기·소화·밴드)</span></label>
     <label><input type="checkbox"><span>작은 수건 (아리마 족욕용)</span></label>
+    <label><input type="checkbox"><span>면세 산 날 <b>밤마다 영수증 QR로 카드 등록</b> (매장마다 환급 회사 다름) · 3D 시큐어 되는 카드</span></label>
     <label><input type="checkbox"><span>양말 (신발 시착) · 발렛 예약 문자 캡처</span></label>
   </div>
 
